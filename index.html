@@ -33,7 +33,7 @@ margin:auto;
 padding:25px 0 80px;
 }
 
-/* HERO */
+/* HEADER */
 
 .hero{
 text-align:center;
@@ -75,6 +75,8 @@ box-shadow:
 inset 0 1px #ffffff12;
 }
 
+/* INTRO */
+
 .message{
 text-align:center;
 line-height:2.3;
@@ -89,25 +91,27 @@ margin-bottom:10px;
 color:#f5dfc2;
 }
 
-/* MUSIC */
+/* BOX SECTION */
 
-.music{
-text-align:center;
+#boxSection{
+transition:
+opacity 1.5s ease,
+transform 1.5s ease,
+max-height 1.5s ease,
+margin 1.5s ease,
+padding 1.5s ease;
+
+max-height:1000px;
+overflow:hidden;
 }
 
-.music h3{
-color:#ffe000;
-margin-bottom:8px;
-}
-
-.music p{
-font-size:13px;
-line-height:2;
-color:#ccc;
-}
-
-.music code{
-color:#ff9b00;
+#boxSection.hideAll{
+opacity:0;
+transform:scale(.92) translateY(-35px);
+max-height:0;
+margin:0;
+padding-top:0;
+padding-bottom:0;
 }
 
 /* BOX AREA */
@@ -128,19 +132,24 @@ left:50%;
 top:50%;
 opacity:0;
 cursor:pointer;
+
 transform:
 translate(-50%,-40%)
 scale(.15)
 rotateX(8deg);
+
 transform-style:preserve-3d;
+
 transition:
 opacity .8s ease,
 transform 1s cubic-bezier(.15,.85,.2,1);
+
 filter:drop-shadow(0 35px 30px #0009);
 }
 
 .box.active{
 opacity:1;
+
 transform:
 translate(-50%,-40%)
 scale(1)
@@ -149,6 +158,7 @@ rotateX(8deg);
 
 .box.vanish{
 opacity:0;
+
 transform:
 translate(-50%,-55%)
 scale(.45)
@@ -175,17 +185,13 @@ width:170px;
 height:125px;
 }
 
-.box5{
-width:125px;
-height:95px;
-}
-
+.box5,
 .ringBox{
 width:125px;
 height:95px;
 }
 
-/* BOX BODY */
+/* BODY */
 
 .body{
 position:absolute;
@@ -227,11 +233,20 @@ top:0;
 width:106%;
 height:27%;
 z-index:10;
+
 border-radius:9px;
+
 transform-origin:center bottom;
-transform:translateZ(20px) rotateX(0deg);
-transition:transform 1.35s cubic-bezier(.15,.85,.2,1);
-box-shadow:0 12px 22px #0007;
+
+transform:
+translateZ(20px)
+rotateX(0deg);
+
+transition:
+transform 1.35s cubic-bezier(.15,.85,.2,1);
+
+box-shadow:
+0 12px 22px #0007;
 }
 
 .box1 .lid{
@@ -255,7 +270,7 @@ background:linear-gradient(135deg,#ff572b,#e9282b,#a30c17);
 background:linear-gradient(135deg,#bc101f,#ff3547,#80000d);
 }
 
-/* OPEN LID */
+/* LID OPEN */
 
 .box.open .lid{
 transform:
@@ -264,16 +279,20 @@ rotateX(-115deg)
 rotateZ(-4deg);
 }
 
-/* RIBBONS */
+/* RIBBON */
 
 .ribbonV{
 position:absolute;
 left:50%;
 top:0;
+
 transform:translateX(-50%);
+
 height:100%;
 width:17%;
-background:linear-gradient(
+
+background:
+linear-gradient(
 90deg,
 #ffffff12,
 #ffffff55,
@@ -285,9 +304,12 @@ background:linear-gradient(
 position:absolute;
 left:0;
 top:47%;
+
 width:100%;
 height:18%;
-background:linear-gradient(
+
+background:
+linear-gradient(
 90deg,
 #ffffff10,
 #ffffff48,
@@ -300,60 +322,98 @@ background:linear-gradient(
 .inside{
 position:absolute;
 z-index:2;
+
 left:50%;
 top:50%;
+
 width:35%;
 height:30%;
-transform:translate(-50%,-50%) scale(.15);
+
+transform:
+translate(-50%,-50%)
+scale(.15);
+
 opacity:0;
+
 border-radius:50%;
+
 background:#fff5a0;
+
 box-shadow:
 0 0 25px #fff,
 0 0 60px #ffd000,
 0 0 100px #ff7500;
+
 transition:1s;
 }
 
 .box.open .inside{
 opacity:.85;
-transform:translate(-50%,-50%) scale(1);
+
+transform:
+translate(-50%,-50%)
+scale(1);
 }
 
 /* HINT */
 
 .hint{
 position:absolute;
+
 bottom:28px;
 left:0;
+
 width:100%;
+
 text-align:center;
+
 color:#ffe790;
 font-size:14px;
+
 animation:pulse 1.8s infinite;
 }
 
 @keyframes pulse{
-50%{opacity:.4}
+
+50%{
+opacity:.4;
+}
+
 }
 
 /* LOVE MESSAGE */
 
 .loveMessage{
 position:absolute;
+
 z-index:50;
+
 left:50%;
 top:50%;
+
 width:min(500px,90%);
-transform:translate(-50%,-50%) scale(.7);
+
+transform:
+translate(-50%,-50%)
+scale(.7);
+
 opacity:0;
+
 pointer-events:none;
+
 text-align:center;
+
 padding:22px;
+
 border-radius:25px;
+
 background:#071b12ee;
+
 border:1px solid #ffe00035;
-box-shadow:0 20px 60px #0009;
+
+box-shadow:
+0 20px 60px #0009;
+
 transition:
 opacity .8s,
 transform .8s;
@@ -361,7 +421,11 @@ transform .8s;
 
 .loveMessage.show{
 opacity:1;
-transform:translate(-50%,-50%) scale(1);
+
+transform:
+translate(-50%,-50%)
+scale(1);
+
 pointer-events:auto;
 }
 
@@ -379,16 +443,31 @@ line-height:2.2;
 
 .nextBtn{
 margin-top:15px;
+
 padding:8px 22px;
+
 border:0;
 border-radius:30px;
+
 font-family:inherit;
+
 font-weight:700;
 font-size:13px;
+
 color:white;
-background:linear-gradient(90deg,#ff3b28,#ff9200);
-box-shadow:0 7px 20px #ff4d2035;
+
+background:
+linear-gradient(
+90deg,
+#ff3b28,
+#ff9200
+);
+
+box-shadow:
+0 7px 20px #ff4d2035;
+
 cursor:pointer;
+
 transition:.25s;
 }
 
@@ -400,18 +479,30 @@ transform:scale(1.05);
 
 .ring{
 position:absolute;
+
 z-index:100;
+
 left:50%;
 top:38%;
+
 width:72px;
 height:72px;
-border:9px solid #f3f8fa;
+
+border:
+9px solid #f3f8fa;
+
 border-radius:50%;
-transform:translate(-50%,-50%) scale(.1);
+
+transform:
+translate(-50%,-50%)
+scale(.1);
+
 opacity:0;
+
 transition:
 transform 1.7s cubic-bezier(.15,.85,.2,1),
 opacity 1.2s;
+
 box-shadow:
 0 0 8px white,
 0 0 25px #b4ecff,
@@ -420,20 +511,30 @@ box-shadow:
 
 .ring:before{
 content:"";
+
 position:absolute;
+
 left:50%;
 top:-25px;
+
 width:31px;
 height:31px;
-transform:translateX(-50%) rotate(45deg);
-background:linear-gradient(
+
+transform:
+translateX(-50%)
+rotate(45deg);
+
+background:
+linear-gradient(
 135deg,
 #fff,
 #c3f1ff,
 #67d7ff,
 #fff
 );
+
 border:3px solid white;
+
 box-shadow:
 0 0 15px #b3edff,
 0 0 40px #50d3ff;
@@ -441,68 +542,35 @@ box-shadow:
 
 .ring.show{
 opacity:1;
+
 transform:
 translate(-50%,-110px)
 scale(1.18);
 }
 
-/* FINAL */
-
-.final{
-text-align:center;
-opacity:0;
-transform:translateY(35px) scale(.96);
-max-height:0;
-overflow:hidden;
-padding-top:0;
-padding-bottom:0;
-transition:
-opacity 1.5s,
-transform 1.5s,
-max-height 1.5s,
-padding 1.5s;
-}
-
-.final.show{
-opacity:1;
-transform:translateY(0) scale(1);
-max-height:600px;
-padding-top:35px;
-padding-bottom:35px;
-}
-
-.final h2{
-font-size:clamp(34px,9vw,62px);
-background:linear-gradient(
-90deg,
-#fff,
-#ffe000,
-#ff8500,
-#ff3030
-);
--webkit-background-clip:text;
-color:transparent;
-}
-
-.final p{
-margin-top:15px;
-color:#f5dfc2;
-line-height:2.5;
-font-size:15px;
-}
-
-/* BIG STICKER */
+/* STICKER */
 
 .sticker{
 position:fixed;
+
 z-index:9999;
+
 left:50%;
 top:50%;
-transform:translate(-50%,-50%) scale(.2);
+
+transform:
+translate(-50%,-50%)
+scale(.2);
+
 opacity:0;
+
 pointer-events:none;
+
 font-size:180px;
-filter:drop-shadow(0 20px 30px #0009);
+
+filter:
+drop-shadow(0 20px 30px #0009);
+
 transition:
 transform .9s cubic-bezier(.15,.85,.2,1),
 opacity .9s;
@@ -510,34 +578,124 @@ opacity .9s;
 
 .sticker.show{
 opacity:1;
-transform:translate(-50%,-50%) scale(1);
+
+transform:
+translate(-50%,-50%)
+scale(1);
 }
 
 .sticker.hide{
 opacity:0;
-transform:translate(-50%,-50%) scale(1.3);
+
+transform:
+translate(-50%,-50%)
+scale(1.3);
+}
+
+/* FINAL */
+
+.final{
+text-align:center;
+
+opacity:0;
+
+transform:
+translateY(45px)
+scale(.94);
+
+max-height:0;
+
+overflow:hidden;
+
+padding-top:0;
+padding-bottom:0;
+
+margin-top:0;
+
+transition:
+opacity 1.5s,
+transform 1.5s,
+max-height 1.5s,
+padding 1.5s,
+margin 1.5s;
+}
+
+.final.show{
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+max-height:700px;
+
+padding-top:40px;
+padding-bottom:40px;
+
+margin-top:22px;
+}
+
+.final h2{
+font-size:
+clamp(36px,9vw,65px);
+
+background:
+linear-gradient(
+90deg,
+#fff,
+#ffe000,
+#ff8500,
+#ff3030
+);
+
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.final p{
+margin-top:18px;
+
+color:#f5dfc2;
+
+line-height:2.6;
+
+font-size:15px;
+}
+
+.final strong{
+color:#ffe89b;
 }
 
 /* PARTICLES */
 
 .particle{
 position:fixed;
+
 width:4px;
 height:4px;
+
 border-radius:50%;
+
 background:#ffe000;
+
 opacity:.5;
+
 pointer-events:none;
-animation:rise linear infinite;
+
+animation:
+rise linear infinite;
 }
 
 @keyframes rise{
+
 from{
 transform:translateY(110vh);
 }
+
 to{
 transform:translateY(-10vh);
 }
+
 }
 
 /* MOBILE */
@@ -594,16 +752,12 @@ padding:18px;
 
 <body>
 
-<!-- آهنگ -->
-<audio id="music" loop autoplay>
-<source src="music.mp3" type="audio/mpeg">
-</audio>
-
 <div class="container">
 
 <!-- HEADER -->
 
 <section class="hero">
+
 <small>A SPECIAL SURPRISE</small>
 
 <h1>
@@ -615,6 +769,7 @@ padding:18px;
 <br>
 ولی باید خودت آروم‌آروم کشفش کنی 🎁
 </p>
+
 </section>
 
 
@@ -622,7 +777,9 @@ padding:18px;
 
 <section class="card message">
 
-<h2>برای اسنا 💚</h2>
+<h2>
+برای اسنا 💚
+</h2>
 
 <p>
 بعضی حرف‌ها رو نمی‌شه فقط با یه جمله گفت...
@@ -635,26 +792,9 @@ padding:18px;
 </section>
 
 
-<!-- MUSIC -->
+<!-- BOXES -->
 
-<section class="card music">
-
-<h3>🎵 موسیقی پس‌زمینه</h3>
-
-<p>
-اینجا آهنگ پس‌زمینه قرار می‌گیره.
-<br>
-بعداً فایل خودت رو با اسم
-<code>music.mp3</code>
-کنار همین فایل HTML بذار.
-</p>
-
-</section>
-
-
-<!-- BOX SECTION -->
-
-<section class="card">
+<section class="card" id="boxSection">
 
 <div class="boxArea">
 
@@ -665,12 +805,17 @@ padding:18px;
 <div class="inside"></div>
 
 <div class="lid">
+
 <div class="ribbonV"></div>
+
 </div>
 
 <div class="body">
+
 <div class="ribbonV"></div>
+
 <div class="ribbonH"></div>
+
 </div>
 
 </div>
@@ -683,12 +828,17 @@ padding:18px;
 <div class="inside"></div>
 
 <div class="lid">
+
 <div class="ribbonV"></div>
+
 </div>
 
 <div class="body">
+
 <div class="ribbonV"></div>
+
 <div class="ribbonH"></div>
+
 </div>
 
 </div>
@@ -701,12 +851,17 @@ padding:18px;
 <div class="inside"></div>
 
 <div class="lid">
+
 <div class="ribbonV"></div>
+
 </div>
 
 <div class="body">
+
 <div class="ribbonV"></div>
+
 <div class="ribbonH"></div>
+
 </div>
 
 </div>
@@ -719,12 +874,17 @@ padding:18px;
 <div class="inside"></div>
 
 <div class="lid">
+
 <div class="ribbonV"></div>
+
 </div>
 
 <div class="body">
+
 <div class="ribbonV"></div>
+
 <div class="ribbonH"></div>
+
 </div>
 
 </div>
@@ -737,30 +897,40 @@ padding:18px;
 <div class="inside"></div>
 
 <div class="lid">
+
 <div class="ribbonV"></div>
+
 </div>
 
 <div class="body">
+
 <div class="ribbonV"></div>
+
 <div class="ribbonH"></div>
-</div>
 
 </div>
 
+</div>
 
-<!-- RING BOX -->
+
+<!-- FINAL RING BOX -->
 
 <div class="box ringBox">
 
 <div class="inside"></div>
 
 <div class="lid">
+
 <div class="ribbonV"></div>
+
 </div>
 
 <div class="body">
+
 <div class="ribbonV"></div>
+
 <div class="ribbonH"></div>
+
 </div>
 
 <div class="ring"></div>
@@ -768,22 +938,31 @@ padding:18px;
 </div>
 
 
-<!-- LOVE MESSAGE -->
+<!-- MESSAGE -->
 
-<div class="loveMessage" id="loveMessage">
+<div
+class="loveMessage"
+id="loveMessage"
+>
 
 <h3 id="loveTitle"></h3>
 
 <p id="loveText"></p>
 
-<button class="nextBtn" id="nextBtn">
+<button
+class="nextBtn"
+id="nextBtn"
+>
 بعدی ❤️
 </button>
 
 </div>
 
 
-<div class="hint" id="hint">
+<div
+class="hint"
+id="hint"
+>
 روی جعبه بزن 🎁
 </div>
 
@@ -792,20 +971,27 @@ padding:18px;
 </section>
 
 
-<!-- FINAL -->
+<!-- FINAL MESSAGE -->
 
-<section class="card final" id="final">
+<section
+class="card final"
+id="final"
+>
 
 <h2>
 اسنا... ❤️
 </h2>
 
 <p>
+
 این آخرین جعبه بود...
+
 <br><br>
 
-ولی شاید قشنگ‌ترین چیزی که می‌تونستم
-برات آماده کنم همین بود:
+اما شاید قشنگ‌ترین چیزی که
+می‌تونستم برات آماده کنم
+همین بود.
+
 <br><br>
 
 <strong>
@@ -816,17 +1002,37 @@ padding:18px;
 
 <br><br>
 
-اگر قرار باشه یه نفر توی یه داستان قشنگ
-نقش داشته باشه،
-من دوست دارم اسم اون داستان
-<br>
-
-<strong>«اسنا»</strong>
-باشه. ❤️
+گاهی یه نفر بدون اینکه خودش بدونه،
+می‌تونه باعث بشه
+یه روز معمولی،
+یه کم قشنگ‌تر بشه.
 
 <br><br>
 
-💍✨
+و تو برای من
+همون آدمی، اسنا. ❤️
+
+<br><br>
+
+شاید این صفحه فقط چندتا جعبه داشته باشه،
+اما پشت هر کدومش
+یه حس واقعی قایم شده بود.
+
+<br><br>
+
+و آخرش فقط یه چیز می‌مونه:
+
+<br><br>
+
+<strong>
+عشقم، نفسم ، عمرم ، زندگیم ،
+عاشقت بودم و هستم و خواهم بود تا آخرین لحظه زندگی...
+</strong>
+
+<br><br>
+
+💍✨❤️
+
 </p>
 
 </section>
@@ -834,78 +1040,73 @@ padding:18px;
 </div>
 
 
-<!-- STICKER -->
+<!-- BIG STICKER -->
 
-<div class="sticker" id="sticker">
+<div
+class="sticker"
+id="sticker"
+>
 😛
 </div>
 
 
 <script>
 
-/* ==========================
-   MUSIC
-========================== */
-
-const music=document.getElementById("music");
-
-function startMusic(){
-
-music.volume=.55;
-
-music.play().catch(()=>{});
-
-}
-
-window.addEventListener("load",startMusic);
-
-document.addEventListener(
-"pointerdown",
-startMusic,
-{once:true}
-);
-
-
-/* ==========================
-   BOX DATA
-========================== */
+/* =========================
+   LOVE MESSAGES
+========================= */
 
 const messages=[
 
 {
 title:"اولین جعبه 💚",
-text:"از بین همه آدم‌های دنیا، بعضی‌ها یه جور خاصی وارد فکر آدم می‌شن... تو یکی از همونایی اسنا."
+
+text:
+"از بین همه آدم‌های دنیا، بعضی‌ها یه جور خاصی وارد فکر آدم می‌شن... تو یکی از همونایی اسنا."
 },
 
 {
 title:"دومین جعبه 💛",
-text:"گاهی یه اسم ساده می‌تونه یه عالمه حس قشنگ با خودش داشته باشه... برای من اسم تو همون اسمه."
+
+text:
+"گاهی یه اسم ساده می‌تونه یه عالمه حس قشنگ با خودش داشته باشه... برای من اسم تو همون اسمه."
 },
 
 {
 title:"سومین جعبه 🧡",
-text:"اگه لبخندت یه رنگ داشت، احتمالاً گرم‌ترین رنگ دنیا بود؛ چیزی بین نارنجی غروب و طلایی خورشید."
+
+text:
+"اگه لبخندت یه رنگ داشت، احتمالاً گرم‌ترین رنگ دنیا بود؛ چیزی بین نارنجی غروب و طلایی خورشید."
 },
 
 {
 title:"چهارمین جعبه ❤️",
-text:"قرار نیست همه چیز همیشه کامل باشه؛ همین که یه نفر باعث بشه دنیا یه ذره قشنگ‌تر به نظر بیاد، خودش خیلیه."
+
+text:
+"قرار نیست همه چیز همیشه کامل باشه؛ همین که یه نفر باعث بشه دنیا یه ذره قشنگ‌تر به نظر بیاد، خودش خیلیه."
 },
 
 {
 title:"پنجمین جعبه ✨",
-text:"و حالا رسیدیم به جایی که دیگه هیچ جعبه‌ای برای پنهان کردن حرفم نمونده..."
+
+text:
+"و حالا رسیدیم به جایی که دیگه هیچ جعبه‌ای برای پنهان کردن حرفم نمونده..."
 },
 
 {
 title:"آخرین جعبه 💍",
-text:"اسنا، شاید این فقط یه حلقه روی صفحه باشه؛ اما پشتش یه عالمه حس خوب و یه آرزوی قشنگ برای توئه."
+
+text:
+"اسنا جونم ، شاید این فقط یه حلقه روی صفحه باشه؛ اما پشتش یه عالمه حس خوب و یه آرزوی قشنگ برای توئه."
 }
 
 ];
 
 
-const boxes=document.querySelectorAll(".box");
+/* ELEMENTS */
+
+const boxes=
+document.querySelectorAll(".box");
 
 const loveMessage=
 document.getElementById("loveMessage");
@@ -928,27 +1129,18 @@ document.getElementById("sticker");
 const final=
 document.getElementById("final");
 
+const boxSection=
+document.getElementById("boxSection");
+
 
 let current=0;
+
 let opened=false;
 
 
-/* ==========================
-   HIDE ALL EXCEPT FIRST
-========================== */
-
-boxes.forEach((box,index)=>{
-
-if(index!==0){
-box.classList.remove("active");
-}
-
-});
-
-
-/* ==========================
-   OPEN BOX
-========================== */
+/* =========================
+   BOX CLICK
+========================= */
 
 boxes.forEach((box,index)=>{
 
@@ -961,12 +1153,12 @@ if(opened)return;
 opened=true;
 
 
-/* باز شدن در */
+/* OPEN */
 
 box.classList.add("open");
 
 
-/* نمایش جمله */
+/* SHOW MESSAGE */
 
 setTimeout(()=>{
 
@@ -987,24 +1179,24 @@ hint.style.opacity="0";
 });
 
 
-/* ==========================
-   NEXT BUTTON
-========================== */
+/* =========================
+   NEXT
+========================= */
 
-nextBtn.addEventListener("click",(e)=>{
+nextBtn.addEventListener("click",(event)=>{
 
-e.stopPropagation();
+event.stopPropagation();
 
 loveMessage.classList.remove("show");
 
 
-/* اگر آخرین جعبه نیست */
+/* MORE BOXES */
 
 if(current<boxes.length-1){
 
 setTimeout(()=>{
 
-/* جعبه فعلی محو شود */
+/* OLD BOX DISAPPEARS */
 
 boxes[current].classList.add("vanish");
 
@@ -1033,18 +1225,20 @@ hint.style.opacity="1";
 }
 
 
-/* آخرین جعبه */
+/* =========================
+   LAST BOX
+========================= */
 
 else{
 
 setTimeout(()=>{
 
-/* جعبه آخر محو شود */
+/* LAST BOX VANISH */
 
 boxes[current].classList.add("vanish");
 
 
-/* حلقه ظاهر شود */
+/* RING */
 
 setTimeout(()=>{
 
@@ -1055,26 +1249,38 @@ document
 },500);
 
 
-/* استیکر بزرگ */
+/* BIG STICKER */
 
 setTimeout(()=>{
+
+sticker.classList.remove("hide");
 
 sticker.classList.add("show");
 
 },900);
 
 
-/* استیکر محو شود */
+/* STICKER STARTS FADING */
 
 setTimeout(()=>{
 
 sticker.classList.remove("show");
+
 sticker.classList.add("hide");
 
 },2700);
 
 
-/* متن نهایی */
+/* ENTIRE BOX SECTION DISAPPEARS */
+
+setTimeout(()=>{
+
+boxSection.classList.add("hideAll");
+
+},3500);
+
+
+/* FINAL SECTION */
 
 setTimeout(()=>{
 
@@ -1082,9 +1288,32 @@ sticker.style.display="none";
 
 final.classList.add("show");
 
+
+/* SCROLL TO FINAL */
+
+setTimeout(()=>{
+
+window.scrollTo({
+
+top:
+final.getBoundingClientRect().top
++
+window.scrollY
+-
+35,
+
+behavior:"smooth"
+
+});
+
+},300);
+
+
+/* SPARKLES */
+
 createBurst();
 
-},3700);
+},4700);
 
 },500);
 
@@ -1093,9 +1322,9 @@ createBurst();
 });
 
 
-/* ==========================
+/* =========================
    PARTICLES
-========================== */
+========================= */
 
 for(let i=0;i<35;i++){
 
@@ -1118,13 +1347,13 @@ document.body.appendChild(p);
 }
 
 
-/* ==========================
+/* =========================
    FINAL SPARKS
-========================== */
+========================= */
 
 function createBurst(){
 
-for(let i=0;i<55;i++){
+for(let i=0;i<60;i++){
 
 const p=
 document.createElement("div");
@@ -1153,11 +1382,13 @@ p.style.pointerEvents="none";
 
 document.body.appendChild(p);
 
+
 const angle=
 Math.random()*Math.PI*2;
 
 const distance=
-100+Math.random()*280;
+100+
+Math.random()*300;
 
 const x=
 Math.cos(angle)*distance;
@@ -1165,12 +1396,14 @@ Math.cos(angle)*distance;
 const y=
 Math.sin(angle)*distance;
 
+
 p.animate(
 
 [
 {
 transform:
 "translate(-50%,-50%) scale(1)",
+
 opacity:1
 },
 
@@ -1179,14 +1412,18 @@ transform:
 `translate(
 calc(-50% + ${x}px),
 calc(-50% + ${y}px)
-) scale(0)`,
+)
+scale(0)`,
+
 opacity:0
 }
+
 ],
 
 {
 duration:
-1000+Math.random()*1000,
+1000+
+Math.random()*1000,
 
 easing:
 "cubic-bezier(.15,.8,.2,1)"
@@ -1194,9 +1431,12 @@ easing:
 
 );
 
+
 setTimeout(()=>{
+
 p.remove();
-},2200);
+
+},2300);
 
 }
 
